@@ -60,8 +60,27 @@ p,.request-fields input,.request-fields button,.request-form>label:first-child,.
 #newsletter-title{font-family:'Hibana',sans-serif;font-weight:700;font-synthesis:weight;-webkit-text-stroke:.045em #27324c;paint-order:stroke fill;font-size:clamp(22px,3.3vw,42px);font-size:min(8.3cqw,42px);line-height:1.2;letter-spacing:-.025em}
 #newsletter-title em{-webkit-text-stroke-color:#65375e;display:inline-block;font-style:normal;background:linear-gradient(108deg,#202b4e 7%,#65375e 68%,#9b285c);background-clip:text;-webkit-background-clip:text;color:transparent}
 @media(forced-colors:active){#newsletter-title,#newsletter-title em{-webkit-text-stroke:0}#newsletter-title em{background:none;color:CanvasText}}
-</style></head><body><main>
-<div class="layout"><section aria-labelledby="newsletter-title"><h1 id="newsletter-title">Less searching.<br>More <em>discovering.</em></h1><p class="intro">The fields I follow. Fresh stories in one daily email.</p><ul class="topic-list" aria-label="Current topics"><li><span class="topic-icon" aria-hidden="true">🔬</span><span>Science</span></li><li><span class="topic-icon" aria-hidden="true">🤖</span><span aria-label="AI and networks">AI</span></li><li><span class="topic-icon" aria-hidden="true">🛡️</span><span>Defense</span></li><li><span class="topic-icon" aria-hidden="true">💡</span><span>Knowledge</span></li><li><span class="topic-icon" aria-hidden="true">🚢</span><span>Maritime</span></li></ul><button type="button" class="sample-link" aria-controls="sample" aria-expanded="false">Preview <span aria-hidden="true">↗</span></button></section>
+</style><style>
+#newsletter-title{-webkit-text-stroke:0;filter:url(#headline-weight)}
+#newsletter-title em{-webkit-text-stroke:0}
+.topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:16px 8px}
+.topic-list li{min-width:0;text-align:center}
+.topic-icon{min-width:1.65em;min-height:1.5em;line-height:1.5;overflow:visible;font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif}
+@media(max-width:760px){
+main{padding:clamp(18px,5vw,28px)}
+#newsletter-title{margin:0 0 16px;line-height:1.2}
+.intro{font-size:16px;line-height:1.55;margin:0}
+.topic-list{margin:20px 0 12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.topic-list li{font-size:clamp(10px,2.7vw,12px);gap:4px}
+.topic-icon{font-size:clamp(21px,6vw,27px)}
+.sample-link{margin-top:4px}
+.stage{min-height:255px}
+.layout{gap:8px;padding-bottom:12px}
+.invite{margin-top:8px;padding-top:20px}
+}
+@media(forced-colors:active){#newsletter-title{filter:none}}
+</style></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="headline-weight" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="dilate" radius=".6"/></filter></defs></svg><main>
+<div class="layout"><section aria-labelledby="newsletter-title"><h1 id="newsletter-title">Less searching.<br>More <em>discovering.</em></h1><p class="intro">The fields I follow.<br>Fresh stories in one daily email.</p><ul class="topic-list" aria-label="Current topics"><li><span class="topic-icon" aria-hidden="true">🔬</span><span>Science</span></li><li><span class="topic-icon" aria-hidden="true">🤖</span><span aria-label="AI and networks">AI</span></li><li><span class="topic-icon" aria-hidden="true">🛡️</span><span>Defense</span></li><li><span class="topic-icon" aria-hidden="true">💡</span><span>Knowledge</span></li><li><span class="topic-icon" aria-hidden="true">🚢</span><span>Maritime</span></li></ul><button type="button" class="sample-link" aria-controls="sample" aria-expanded="false">Preview <span aria-hidden="true">↗</span></button></section>
 <div class="stage"><div class="mailbox" aria-hidden="true"><span class="app-mail"><span class="app-envelope"></span><span class="badge">+1</span></span></div><button type="button" class="envelope" aria-label="Open a newsletter sample" aria-expanded="false" aria-controls="sample"><span class="flap"></span><span class="letter"><small>YOUR DAILY READING</small><strong>Worth opening.</strong><i></i><i></i></span><span class="front"></span></button><p class="hint">Click or pull up to read.</p></div></div>
 
 <article id="sample" class="preview" hidden aria-labelledby="sample-title"><div class="bar"><span>INSIDE THE EMAIL</span><button type="button" class="close" aria-label="Close newsletter sample">Close ×</button></div><div class="content"><div class="sample-header"><div><span class="edition">A PAST EDITION · EXCERPT</span><h2 id="sample-title" lang="ko">데일리 뉴스레터</h2></div><span class="mail-symbol" aria-hidden="true">✉</span></div><p class="sample-caption">A few headlines from a previous email. The newsletter content is in Korean.</p><div class="news-columns"><section class="news-group"><h3>SCIENCE</h3><p lang="ko">NASA가 들이받은 소행성, 4년 만에 충돌 현장 공개</p></section><section class="news-group"><h3>AI &amp; NETWORKS</h3><p lang="ko">하이크비전, AI 영상보안·출입통제·경보 시스템 하나로 연결</p></section><section class="news-group"><h3>DEFENSE</h3><p lang="ko">포탄 정확도 6배 높인다, 한화에어로 1700억 탄도수정신관 개발</p></section><section class="news-group"><h3>KNOWLEDGE</h3><p lang="ko">아마존, 자체 AI 칩 외부 판매…엔비디아에 도전</p></section></div></div></article>
