@@ -94,14 +94,34 @@ h1,h2{line-height:1.14}
 @keyframes chat-reply{0%,100%{opacity:.45;transform:translateY(2px)}45%,65%{opacity:1;transform:translateY(-1px)}}
 .project-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #publications .row h3:not([lang="ko"]){font-family:"Bricolage Grotesque","DM Sans","Segoe UI",sans-serif}
+
+header{z-index:20;transition:transform .25s ease;will-change:transform}
+header .bar{justify-content:center}
+header.nav-away{transform:translateY(-100%)}
+header:focus-within{transform:translateY(0)}
+.menu-toggle{display:none}
+header nav[hidden]{display:none}
+@media(max-width:760px){
+ header{position:fixed;top:14px;right:16px;left:auto;width:auto;border:0;background:transparent;will-change:auto}
+ header .bar{display:block;width:auto;padding:0;margin:0}
+ .menu-toggle{display:flex;align-items:center;gap:12px;min-height:42px;padding:9px 15px;border:1px solid #dfdbe5;border-radius:22px;background:#f8f6faf2;color:#29334f;font:500 13px "DM Sans",sans-serif;box-shadow:0 3px 15px #29334f08;cursor:pointer}
+ .menu-toggle:focus-visible{outline:2px solid #a3527c;outline-offset:3px}
+ header nav{position:absolute;top:52px;right:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;min-width:185px;padding:10px;background:#faf8fc;border:1px solid #e1dce6;border-radius:15px;box-shadow:0 12px 32px #29334f18}
+ header nav a{display:block;padding:11px 15px;border-radius:8px;font-size:14px}
+ header nav a:hover,header nav a:focus-visible{background:#f1e4ed;color:#8e2453}
+ header.nav-away{transform:none}
+ main.wrap{padding-top:24px}
+ section,.hero{scroll-margin-top:5rem}
+}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
-<header><div class="wrap bar"><a class="brand" href="#top">Jeewon Lee</a><nav aria-label="Portfolio sections"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#honors">Honors</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="wrap bar"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-nav">Menu <span aria-hidden="true">＋</span></button><nav id="portfolio-nav" aria-label="Portfolio sections"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#honors">Honors</a><a href="#contact">Contact</a></nav></div></header>
 <main class="wrap">
 <div class="hero" id="about">
-<div><p class="eyebrow">Electronics &amp; Communications Engineering</p><h1><span class="title-ink">Jeewon Lee</span></h1><ul class="facts"><li><span class="fact-icon" aria-hidden="true">🎓</span><span><strong>Education</strong> · Korea Maritime &amp; Ocean University</span></li><li><span class="fact-icon" aria-hidden="true">📚</span><span><strong>Major</strong> · Electronics &amp; Communications Engineering</span></li><li><span class="fact-icon" aria-hidden="true">📊</span><span><strong>GPA</strong> · 4.22 / 4.50</span></li><li><span class="fact-icon" aria-hidden="true">📡</span><span><strong>Focus</strong> · Wireless signal processing and maritime communications</span></li><li><span class="fact-icon" aria-hidden="true">🧩</span><span><strong>MBTI</strong> · INTJ</span></li></ul><div class="actions"><a class="button" href="#research">Explore my research</a><a href="https://github.com/taketezy">GitHub ↗</a><a class="author-link" href="https://www.dbpia.co.kr/author/authorDetail?ancId=248332530">DBpia &#8599;</a></div></div>
+<div><h1><span class="title-ink">Jeewon Lee</span></h1><ul class="facts"><li><span class="fact-icon" aria-hidden="true">🎓</span><span><strong>Education</strong> · Korea Maritime &amp; Ocean University</span></li><li><span class="fact-icon" aria-hidden="true">📚</span><span><strong>Major</strong> · Electronics &amp; Communications Engineering</span></li><li><span class="fact-icon" aria-hidden="true">📊</span><span><strong>GPA</strong> · 4.22 / 4.50</span></li><li><span class="fact-icon" aria-hidden="true">📡</span><span><strong>Focus</strong> · Wireless signal processing and maritime communications</span></li><li><span class="fact-icon" aria-hidden="true">🧩</span><span><strong>MBTI</strong> · INTJ</span></li></ul><div class="actions"><a class="button" href="#research">Explore my research</a><a href="https://github.com/taketezy">GitHub ↗</a><a class="author-link" href="https://www.dbpia.co.kr/author/authorDetail?ancId=248332530">DBpia &#8599;</a></div></div>
 <figure class="signal electronics"><svg viewBox="0 0 480 312" role="img" aria-label="Circuit traces connect a microchip, a signal waveform, and a wireless antenna">
 <defs><pattern id="board-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#74638e" stroke-opacity=".13"/></pattern></defs>
 <rect width="480" height="312" fill="url(#board-grid)"/>
@@ -167,5 +187,29 @@ h1,h2{line-height:1.14}
 const links=[...document.querySelectorAll('nav a')];
 const updateNav=()=>{let current=links[0];for(const link of links){if(document.querySelector(link.hash).getBoundingClientRect().top<=document.querySelector('header').offsetHeight+28)current=link;}if(window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2)current=links.at(-1);for(const link of links){if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}};
 addEventListener('scroll',updateNav,{passive:true});addEventListener('resize',updateNav);updateNav();
-</script><script>window.addEventListener('message',function(event){const frame=document.getElementById('newsletter-preview-frame');if(event.origin!==window.location.origin||!frame||event.source!==frame.contentWindow)return;if(event.data&&event.data.type==='newsletter-height'&&Number.isFinite(event.data.height)){frame.style.height=Math.min(5000,Math.max(500,event.data.height))+'px';}});</script></body>
+</script><script>window.addEventListener('message',function(event){const frame=document.getElementById('newsletter-preview-frame');if(event.origin!==window.location.origin||!frame||event.source!==frame.contentWindow)return;if(event.data&&event.data.type==='newsletter-height'&&Number.isFinite(event.data.height)){frame.style.height=Math.min(5000,Math.max(500,event.data.height))+'px';}});</script><script>
+(()=>{
+ const header=document.querySelector('header');
+ const nav=document.getElementById('portfolio-nav');
+ const button=document.querySelector('.menu-toggle');
+ const mobile=matchMedia('(max-width:760px)');
+ let lastY=window.scrollY, accumulated=0;
+ function closeMenu(){button.setAttribute('aria-expanded','false');button.querySelector('span').textContent='＋';nav.hidden=mobile.matches;}
+ function sync(){header.classList.remove('nav-away');lastY=window.scrollY;accumulated=0;closeMenu();}
+ button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.querySelector('span').textContent=open?'−':'＋';nav.hidden=!open;});
+ nav.addEventListener('click',event=>{if(event.target.closest('a')&&mobile.matches)closeMenu();});
+ document.addEventListener('click',event=>{if(mobile.matches&&!header.contains(event.target))closeMenu();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){closeMenu();button.focus();}});
+ mobile.addEventListener('change',sync);
+ window.addEventListener('scroll',()=>{
+  const y=Math.max(0,window.scrollY),delta=y-lastY;
+  lastY=y;
+  if(mobile.matches)return;
+  accumulated=Math.sign(delta)===Math.sign(accumulated)?accumulated+delta:delta;
+  if(y<60||delta<0&&accumulated<-8){header.classList.remove('nav-away');}
+  else if(accumulated>8&&!header.contains(document.activeElement)){header.classList.add('nav-away');}
+ },{passive:true});
+ sync();
+})();
+</script></body>
 </html>
