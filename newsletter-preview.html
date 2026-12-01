@@ -86,7 +86,18 @@ main{padding:clamp(18px,5vw,28px)}
 .button:hover,.button:focus-visible,.request-fields button:hover:not(:disabled),.request-fields button:focus-visible:not(:disabled){background:linear-gradient(115deg,#e6a9c7 0%,#c5b4e9 100%);border-color:#9b668f;color:#202b4e;box-shadow:0 4px 14px #65375e23}
 .button:focus-visible{outline:2px solid #8d4d79;outline-offset:3px}
 @media(forced-colors:active){.button,.request-fields button{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}
-@media(prefers-reduced-motion:reduce){.button,.request-fields button{transition:none}}</style></head><body><main>
+@media(prefers-reduced-motion:reduce){.button,.request-fields button{transition:none}}</style><style>@media(hover:none),(pointer:coarse){
+.envelope:hover{transform:none;box-shadow:0 22px 35px -18px #45415f40}
+.stage:not(.active) .flap{transform:none;z-index:3}
+.stage:not(.active) .letter{transform:none}
+.stage:not(.active) .badge{opacity:0;transform:scale(.65)}
+.stage:not(.active) .app-mail{transform:none}
+.topic-list li:hover .topic-icon{transform:none}
+.sample-link:hover{color:#844361;border-color:#b998aa}
+.request-fields button:hover:not(:disabled){background:linear-gradient(115deg,#edbfd5,#d6c9f1);border-color:#c19dbf;box-shadow:0 3px 10px #65375e12}
+.request-fields button:active:not(:disabled){background:linear-gradient(115deg,#e6a9c7,#c5b4e9)}
+.sample-link:active,.close:active{opacity:.7}
+}</style></head><body><main>
 <div class="layout"><section aria-labelledby="newsletter-title"><h1 id="newsletter-title">Less searching.<br>More <em>discovering.</em></h1><p class="intro">The fields I follow.<br>Fresh stories in one daily email.</p><ul class="topic-list" aria-label="Current topics"><li><span class="topic-icon" aria-hidden="true">🔬</span><span>Science</span></li><li><span class="topic-icon" aria-hidden="true">🤖</span><span aria-label="AI and networks">AI</span></li><li><span class="topic-icon" aria-hidden="true">🛡️</span><span>Defense</span></li><li><span class="topic-icon" aria-hidden="true">💡</span><span>Knowledge</span></li><li><span class="topic-icon" aria-hidden="true">🚢</span><span>Maritime</span></li></ul><button type="button" class="sample-link" aria-controls="sample" aria-expanded="false">Preview <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></button></section>
 <div class="stage"><div class="mailbox" aria-hidden="true"><span class="app-mail"><span class="app-envelope"></span><span class="badge">+1</span></span></div><button type="button" class="envelope" aria-label="Open a newsletter sample" aria-expanded="false" aria-controls="sample"><span class="flap"></span><span class="letter"><small>YOUR DAILY READING</small><strong>Worth opening.</strong><i></i><i></i></span><span class="front"></span></button><p class="hint">Click or pull up to read.</p></div></div>
 
@@ -99,9 +110,9 @@ main{padding:clamp(18px,5vw,28px)}
 <p class="request-note">Request only · Reviewed manually.</p>
 <p id="request-status" class="request-status" role="status" aria-live="polite"></p>
 </form></section></main><script>
-const envelope=document.querySelector('.envelope');const stage=document.querySelector('.stage');const sample=document.querySelector('#sample');const sampleLink=document.querySelector('.sample-link');let startY=null;
+const envelope=document.querySelector('.envelope');const stage=document.querySelector('.stage');const sample=document.querySelector('#sample');const sampleLink=document.querySelector('.sample-link');let startY=null;let suppressClickUntil=0;
 function openSample(){stage.classList.add('active');sample.hidden=false;envelope.setAttribute('aria-expanded','true');sampleLink.setAttribute('aria-expanded','true');reportNewsletterHeight();requestAnimationFrame(()=>parent.postMessage({type:'newsletter-reveal',top:sample.offsetTop},location.origin));}
-envelope.addEventListener('click',openSample);sampleLink.addEventListener('click',openSample);envelope.addEventListener('pointerdown',e=>{startY=e.clientY;});envelope.addEventListener('pointerup',e=>{if(startY!==null&&startY-e.clientY>25)openSample();startY=null;});envelope.addEventListener('pointercancel',()=>{startY=null;});document.querySelector('.close').addEventListener('click',()=>{sample.hidden=true;stage.classList.remove('active');envelope.setAttribute('aria-expanded','false');sampleLink.setAttribute('aria-expanded','false');envelope.focus();});
+function closeSample(){sample.hidden=true;stage.classList.remove('active');envelope.setAttribute('aria-expanded','false');sampleLink.setAttribute('aria-expanded','false');reportNewsletterHeight();}function toggleSample(){if(Date.now()<suppressClickUntil)return;sample.hidden?openSample():closeSample();}envelope.addEventListener('click',toggleSample);sampleLink.addEventListener('click',toggleSample);envelope.addEventListener('pointerdown',e=>{startY=e.clientY;});envelope.addEventListener('pointerup',e=>{if(startY!==null&&startY-e.clientY>25){openSample();suppressClickUntil=Date.now()+500;}startY=null;});envelope.addEventListener('pointercancel',()=>{startY=null;});document.querySelector('.close').addEventListener('click',()=>{sample.hidden=true;stage.classList.remove('active');envelope.setAttribute('aria-expanded','false');sampleLink.setAttribute('aria-expanded','false');if(matchMedia('(hover:hover) and (pointer:fine)').matches)envelope.focus();reportNewsletterHeight();});
 const newsletterMain=document.querySelector('main');
 let reportedHeight=0;
 function reportNewsletterHeight(){
