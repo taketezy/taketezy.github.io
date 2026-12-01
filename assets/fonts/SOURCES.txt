@@ -1,0 +1,4 @@
+Nighthawk: Erwan Le Rétif — https://erwanleretif.xyz/typotheque
+Ferrite Core DX: Froyo Tam — https://github.com/froyotam/ferrite-core
+License: SIL Open Font License 1.1; see accompanying license files.
+Original OTF files are redistributed without modification.
