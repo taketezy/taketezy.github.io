@@ -74,8 +74,8 @@ h1,h2{line-height:1.14}
 .hero>div{container-type:inline-size}
 @font-face{font-family:"Punk Nova";src:url("assets/fonts/punknova-bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"0xA000 Dots";src:url("assets/fonts/0xa000-dots.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Ranchers";src:url("assets/fonts/ranchers-regular-webfont.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-.hero h1{font-family:"Ranchers","Bricolage Grotesque",sans-serif;font-weight:400;font-synthesis:none;font-size:clamp(1.7rem,4.5vw,4.3rem);font-size:min(16cqw,6.5rem);letter-spacing:0;word-spacing:0;white-space:nowrap;line-height:1.2;text-transform:none}
+
+.hero h1{font-family:"Array","Bricolage Grotesque",sans-serif;font-weight:700;font-synthesis:none;font-size:clamp(1.7rem,4.5vw,4.3rem);font-size:min(14cqw,6.5rem);letter-spacing:0;word-spacing:0;white-space:nowrap;line-height:1.2;text-transform:none}
 #research>h2,#projects>h2{font-family:"Bricolage Grotesque","DM Sans","Segoe UI",sans-serif;font-weight:700;font-synthesis:none;letter-spacing:-.055em;line-height:1.2;font-size:clamp(2.25rem,4.6vw,3.65rem)}
 .font-credit{margin-top:.65rem;font-size:.72rem;line-height:1.6;color:var(--muted)}
 .font-credit a{color:inherit}
@@ -115,6 +115,8 @@ header nav[hidden]{display:none}
 }
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 .font-credits{margin-top:16px;font-size:11px;line-height:1.7;color:var(--muted)}.font-credits summary{cursor:pointer;display:list-item}.font-credits p{margin:10px 0}.font-credits a{color:inherit}.font-credits .font-credit{font-size:inherit}.project-copy{display:flex;flex-direction:column;flex:1;min-width:0}.project-repo{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;padding:8px 0;margin-top:auto;font-size:.88rem}.project-repo:focus-visible{border-radius:4px}.grid>.card,.project-grid>.card,.row>div{min-width:0}.row h3{overflow-wrap:anywhere}@media(max-width:760px){.hero{gap:24px;padding:36px 0}.actions>a{display:inline-flex;align-items:center;min-height:44px}.facts{line-height:1.65}input[type=email]{font-size:16px}} </style>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=array@700&amp;display=swap" rel="stylesheet">
 </head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
@@ -182,7 +184,7 @@ header nav[hidden]{display:none}
 </section>
 <section id="contact"><div class="contact"><h2><span class="title-ink">Contact</span></h2><p>Find my public projects and profile on GitHub.</p><div class="actions"><a class="button" href="https://github.com/taketezy">GitHub profile ↗</a><a class="author-link" href="https://www.dbpia.co.kr/author/authorDetail?ancId=248332530">DBpia &#8599;</a></div></div></section>
 </main>
-<footer class="wrap"><a href="#top">Back to top ↑</a><details class="font-credits"><summary>Typefaces &amp; licenses</summary><p><a href="https://github.com/pygmalion-y/hibana">Hibana by pygmalion</a> · <a href="assets/fonts/Hibana-OFL.txt">SIL Open Font License</a></p><p class="font-credit">Display type: <a href="https://fonts.google.com/specimen/Ranchers">Ranchers by Pablo Impallari</a> · <a href="assets/fonts/Ranchers-OFL.txt">SIL Open Font License</a></p><p><a href="https://github.com/roadiz/roadiz/tree/develop/themes/DefaultTheme/static/fonts/roadiz-sans" target="_blank" rel="noopener">Roadiz Sans by Nonpareille · Source</a> · <a href="assets/fonts/Roadiz-NOTICE.txt" target="_blank" rel="noopener">Font exception &amp; notice</a> · <a href="assets/fonts/Roadiz-GPL-3.txt" target="_blank" rel="noopener">GPL v3</a></p><p>Text fonts · <a href="https://fonts.google.com/">Google Fonts</a><br>Bricolage Grotesque · DM Sans · IBM Plex Mono · Newsreader · Noto Serif KR</p></details></footer>
+<footer class="wrap"><a href="#top">Back to top ↑</a><details class="font-credits"><summary>Typefaces &amp; licenses</summary><p><a href="https://github.com/pygmalion-y/hibana">Hibana by pygmalion</a> · <a href="assets/fonts/Hibana-OFL.txt">SIL Open Font License</a></p><p class="font-credit">Display type: <a href="https://www.fontshare.com/fonts/array">Array via Fontshare</a> · <a href="https://www.fontshare.com/licenses/itf-ffl">ITF Free Font License</a></p><p><a href="https://github.com/roadiz/roadiz/tree/develop/themes/DefaultTheme/static/fonts/roadiz-sans" target="_blank" rel="noopener">Roadiz Sans by Nonpareille · Source</a> · <a href="assets/fonts/Roadiz-NOTICE.txt" target="_blank" rel="noopener">Font exception &amp; notice</a> · <a href="assets/fonts/Roadiz-GPL-3.txt" target="_blank" rel="noopener">GPL v3</a></p><p>Text fonts · <a href="https://fonts.google.com/">Google Fonts</a><br>Bricolage Grotesque · DM Sans · IBM Plex Mono · Newsreader · Noto Serif KR</p></details></footer>
 <script>
 const links=[...document.querySelectorAll('nav a')];
 const updateNav=()=>{let current=links[0];for(const link of links){if(document.querySelector(link.hash).getBoundingClientRect().top<=document.querySelector('header').offsetHeight+28)current=link;}if(window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2)current=links.at(-1);for(const link of links){if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}};
