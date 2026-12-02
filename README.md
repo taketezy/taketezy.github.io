@@ -1,47 +1,67 @@
-# Engineering, made visual.
+# 연구와 프로젝트를, 한눈에.
 
-A responsive portfolio for research, projects, and small interactive experiences.
+연구·프로젝트·논문·경험·수상을 한 페이지에 담은 **반응형 포트폴리오**입니다.  
+작은 움직임과 그래픽으로, 어떤 연구와 서비스를 만들었는지 쉽게 전합니다.
 
-[![Desktop research view and mobile newsletter preview in a custom device mockup](assets/readme/portfolio-mockup.png)](https://taketezy.github.io/)
+[![PC의 연구 소개 화면과 모바일 뉴스레터 화면을 담은 기기 목업](assets/readme/portfolio-mockup.png)](https://taketezy.github.io/)
 
 <p align="center">
-  <a href="https://taketezy.github.io/"><strong>Explore the live site</strong></a>
+  <a href="https://taketezy.github.io/"><strong>🌐 포트폴리오 둘러보기</strong></a>
+  <br>
+  <sub>PC부터 모바일까지, 화면 크기에 맞춰 자연스럽게 이어집니다.</sub>
 </p>
 
-## A closer look
+---
 
-- **Research in motion** — drone direction finding through angle of arrival, and maritime data links between ships.
-- **A newsletter worth opening** — an interactive envelope, a mobile mail notification, and a sample edition to explore.
-- **Details that respond** — dot-style neon lettering, gradient accents, and subtle hover and touch interactions.
-- **From desktop to mobile** — adaptive layouts, a compact glass navigation menu, and support for reduced motion.
+## ✨ 이런 경험을 담았습니다
 
-The site brings research, projects, publications, experience, and honors together in one continuous page.
+### 📡 움직임으로 이해하는 연구
 
-## Built with
+드론 신호의 **도래각을 이용한 방향 추정**, 선박 사이의 **해상 데이터 통신**을 그래픽으로 표현했습니다. 신호가 전달되고 방향을 찾는 과정을 짧은 애니메이션으로 살펴볼 수 있습니다.
 
-**HTML · CSS · JavaScript · SVG · GitHub Pages**
+### 💌 직접 열어보는 뉴스레터
 
-Lightweight static pages with custom graphics and interactions. No framework or build step is required.
+편지봉투를 열면 메일 앱에 새 알림이 나타납니다. **실제 발행본 일부를 미리 보고**, 구독을 요청할 수 있습니다.
+
+### 💡 반응하는 작은 디테일
+
+도트가 켜지는 **네온 효과**, 네이비에서 핑크로 이어지는 **그라데이션**, 마우스와 터치에 반응하는 요소를 곳곳에 담았습니다.
+
+### 📱 작은 화면에서도 편안하게
+
+화면 폭에 맞춰 카드와 문단을 재배치하고, 모바일에는 **반투명 글라스 메뉴**를 적용했습니다. 기기의 **동작 줄이기 설정**도 반영합니다.
+
+---
+
+## 🛠️ 이렇게 만들었습니다
+
+| 구성 | 역할 |
+| --- | --- |
+| **HTML · CSS** | 페이지 구조, 반응형 배치와 시각 디자인 |
+| **JavaScript** | 클릭·터치·화면 진입에 따른 인터랙션 |
+| **SVG** | 연구 내용을 표현하는 벡터 그래픽 |
+| **GitHub Pages** | 정적 웹사이트 배포 |
+
+별도의 프레임워크나 빌드 과정 없이 구성한 웹사이트입니다.
 
 <details>
-<summary>Preview locally</summary>
+<summary><strong>🔎 내 컴퓨터에서 미리 보기</strong></summary>
 
-From the repository folder, start a local static server:
+저장소 폴더에서 아래 명령어로 로컬 서버를 실행합니다. Python이 설치되어 있어야 합니다.
 
 ```sh
 python -m http.server 8000
 ```
 
-Open [localhost:8000](http://localhost:8000).
+브라우저에서 [localhost:8000](http://localhost:8000)을 엽니다.
 
-The front end can be previewed locally; newsletter requests use a separately deployed service.
+화면과 인터랙션을 로컬에서 확인할 수 있으며, 뉴스레터 신청은 별도로 배포된 서비스와 연결됩니다.
 
 </details>
 
-## Design notes
+## 🎨 디자인과 출처
 
-A light navy-to-rose palette, expressive typography, and small animations connect the different sections without interrupting the content.
+밝은 배경에 **네이비·핑크 그라데이션**, 개성 있는 타이포그래피와 은은한 움직임을 더했습니다.
 
-The device mockup is a custom AI-assisted render based on selected site screenshots, with personal details excluded. It is a visual showcase; the live site is the reference for the current interface.
-
-Font credits and licenses are available in the site's **Typefaces & licenses** footer and the [bundled font notices](assets/fonts/).
+- **목업 이미지** · 사이트 화면 일부를 바탕으로 AI의 도움을 받아 별도 제작했습니다. 개인정보는 포함하지 않았으며, 최신 화면은 실제 웹사이트에서 확인할 수 있습니다.
+- **폰트와 라이선스** · 웹사이트 하단의 **Typefaces & licenses**와 [저장소의 폰트 고지문](assets/fonts/)에서 확인할 수 있습니다.
