@@ -179,12 +179,19 @@ a:active{opacity:.72}
 </style><style>.name-sign{display:inline-grid;position:relative;max-width:100%;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-align:inherit;line-height:inherit;cursor:pointer;vertical-align:top;-webkit-tap-highlight-color:transparent}
 .name-sign>.title-ink{grid-area:1/1;pointer-events:none;white-space:nowrap}
 .name-light{opacity:0}
-.name-sign.is-lighting .name-base{opacity:.18}
-.name-sign.is-lighting .name-light{opacity:1;animation:name-light-on 1.05s cubic-bezier(.22,.65,.35,1) both;filter:drop-shadow(0 0 .025em #9b3b6838)}
-@keyframes name-light-on{from{clip-path:inset(-10% 100% -10% -2%)}to{clip-path:inset(-10% -2% -10% -2%)}}
+.name-sign .name-base{filter:drop-shadow(0 0 .025em #9b3b6826)}
+.name-sign.is-lighting .name-base{opacity:.12;filter:none}
+.name-sign.is-lighting .name-light{animation:name-neon-on 1s linear both;filter:drop-shadow(0 0 .035em #9b3b684d)}
+@keyframes name-neon-on{0%,23%{opacity:.02}24%,33%{opacity:.62}34%,47%{opacity:.1}48%,57%{opacity:.92}58%,66%{opacity:.32}67%{opacity:.45}95%,100%{opacity:1}}
 .name-sign:focus-visible{outline:2px solid #a43b68;outline-offset:6px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){.name-sign.is-lighting .name-base{opacity:1}.name-sign.is-lighting .name-light{display:none;animation:none;filter:none}}
 @media(forced-colors:active){.name-sign .name-base{color:CanvasText;opacity:1}.name-sign .name-light{display:none}}
+</style><style>
+.doa-visual{padding:.35rem;background:linear-gradient(135deg,#f9eef5,#f1edf8)}
+.doa-scene{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.doa-visual .doa-scene svg{width:100%;height:clamp(195px,24vw,265px)}
+.doa-scene:focus-visible{outline:2px solid #a73d72;outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.name-sign .name-base{filter:none}}
 </style></head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
@@ -206,7 +213,32 @@ a:active{opacity:.72}
 </svg></figure>
 </div>
 <section id="research"><h2><span class="title-ink">Research</span></h2><div class="grid">
-<article class="card"><p class="meta">RF sensing · MATLAB · USRP</p><h3>Drone direction finding</h3><p>Real-time direction finding for drone radio signals using Multiple Signal Classification (MUSIC).</p><figure class="research-visual"><svg viewBox="0 0 240 110" role="img" aria-label="Illustrative direction-of-arrival gauge"><path d="M63 77Q120 15 177 77" fill="none" stroke="#b583a4" stroke-width="2"/><g fill="#47536e" font-size="12" text-anchor="middle"><text x="120" y="38">0°</text></g><path class="needle" d="M120 92V50" stroke="#9b285c" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="92" r="4" fill="#232e50"/></svg><figcaption>Illustrative DoA gauge</figcaption></figure><ul class="facts"><li><span class="fact-icon" aria-hidden="true">📄</span><span><strong>Published</strong> · <a href="https://doi.org/10.5909/JBE.2026.31.3.420">Journal of Broadcast Engineering</a> (2026)</span></li><li><span class="fact-icon" aria-hidden="true">🎤</span><span><strong>Conference papers</strong> · KICS Fall Conference &amp; KIBME Winter Conference (2025)</span></li></ul></article>
+<article class="card"><p class="meta">RF sensing · MATLAB · USRP</p><h3>Drone direction finding</h3><p>Real-time direction finding for drone radio signals using Multiple Signal Classification (MUSIC).</p><figure class="research-visual doa-visual"><button class="doa-scene" type="button" aria-label="Replay drone direction finding: radio signals arrive at a two-element antenna array and the angle of arrival is estimated">
+<svg viewBox="150 20 370 320" role="img" aria-label="Conceptual drone direction finding using angle of arrival theta">
+<defs>
+<linearGradient id="doa-signal-color" gradientUnits="userSpaceOnUse" x1="429" y1="100" x2="250" y2="270"><stop stop-color="#b45b8c"/><stop offset="1" stop-color="#343e60"/></linearGradient>
+<linearGradient id="doa-body-color" x1="0" x2="1" y2="1"><stop stop-color="#fcf8fb"/><stop offset="1" stop-color="#eadde9"/></linearGradient>
+<filter id="doa-soft-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2"/></filter>
+<marker id="doa-direction-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="#a34e7e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<path d="M250 270V87" stroke="#b0a5b8" stroke-width="1.2" stroke-dasharray="3 6" stroke-linecap="round"/>
+<text x="238" y="79" text-anchor="middle" fill="#8a8093" font-size="14">0°</text>
+<g data-doa="angle" opacity="1"><path d="M250 270V197A73 73 0 0 1 303 220Z" fill="#b45b8c" fill-opacity=".08"/><path data-doa="arc" d="M250 197A73 73 0 0 1 303 220" fill="none" stroke="#ac5685" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="60" stroke-dashoffset="0"/><text x="276" y="180" fill="#9b4676" font-size="25" font-family="Georgia,serif" font-style="italic">θ</text></g>
+<path d="M429 100L250 270" fill="none" stroke="#a98da8" stroke-opacity=".18" stroke-width="1"/>
+<path data-doa="trail" d="M429 100L250 270" fill="none" stroke="url(#doa-signal-color)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray=".1 8" opacity="0"/>
+<path data-doa="glow" d="M250 270L429 100" fill="none" stroke="url(#doa-signal-color)" stroke-width="5" filter="url(#doa-soft-glow)" opacity=".12"/>
+<path data-doa="bearing" d="M250 270L429 100" fill="none" stroke="url(#doa-signal-color)" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+<path data-doa="arrow" d="M327 196.87L357 168.38" fill="none" stroke="#a34e7e" stroke-width="1.8" marker-end="url(#doa-direction-tip)"/>
+<g transform="translate(429 74)" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#71647d" stroke-width="4"><path d="M-10-7L-34-23M10-7L34-23M-10 7L-34 23M10 7L34 23"/></g>
+<g fill="#f6edf5" stroke="#534d69" stroke-width="1.8"><circle cx="-35" cy="-24" r="14"/><circle cx="35" cy="-24" r="14"/><circle cx="-35" cy="24" r="14"/><circle cx="35" cy="24" r="14"/></g>
+<g stroke="#99849e" stroke-width="1.5"><path d="M-45-24H-25M35-34V-14M-35 14V34M25 24H45"/></g>
+<rect x="-12" y="-17" width="24" height="37" rx="10" fill="url(#doa-body-color)" stroke="#47445f" stroke-width="2"/><path d="M-4-8H4" stroke="#ba739b" stroke-width="2"/><path d="M0 20V26" stroke="#665571" stroke-width="1.7"/><circle cx="0" cy="26" r="3" fill="#ac477c"/>
+</g>
+<g stroke="#46445f" stroke-width="2.3" stroke-linecap="round"><path d="M230 270V236M270 270V236"/><circle cx="230" cy="233" r="3" fill="#f8eff6"/><circle cx="270" cy="233" r="3" fill="#f8eff6"/><rect x="215" y="270" width="70" height="23" rx="7" fill="url(#doa-body-color)"/></g>
+<path d="M230 281H247" stroke="#a89bad" stroke-width="1.5" stroke-linecap="round"/><circle data-doa="led" cx="271" cy="281.5" r="2.6" fill="#ac477c"/>
+<path d="M202 303H298" stroke="#cfc2d1" stroke-width="1.2" stroke-linecap="round"/><text x="250" y="326" text-anchor="middle" fill="#84778d" font-size="13" letter-spacing=".7">ANTENNA ARRAY</text>
+</svg></button></figure><ul class="facts"><li><span class="fact-icon" aria-hidden="true">📄</span><span><strong>Published</strong> · <a href="https://doi.org/10.5909/JBE.2026.31.3.420">Journal of Broadcast Engineering</a> (2026)</span></li><li><span class="fact-icon" aria-hidden="true">🎤</span><span><strong>Conference papers</strong> · KICS Fall Conference &amp; KIBME Winter Conference (2025)</span></li></ul></article>
 <article class="card"><p class="meta">Maritime communications · MATLAB · SDR</p><h3>Maritime data communications</h3><p>A VHF Data Exchange System (VDES) transceiver for digital communication between ships and shore stations.</p><button type="button" class="vdes-scene" aria-label="Animate ship-to-ship VHF signal" aria-pressed="false">
 <svg viewBox="0 0 420 126" width="100%" role="img" aria-labelledby="vdes-scene-title" style="display:block;max-height:150px">
 <title id="vdes-scene-title">Two ships exchange maritime data over a VHF radio link</title>
@@ -287,7 +319,7 @@ const touch=matchMedia('(hover:none), (pointer:coarse)'), reduced=matchMedia('(p
 const timers=new WeakMap();
 function stop(el){clearTimeout(timers.get(el));el.classList.remove('motion-playing');if(el.matches('.vdes-scene'))el.setAttribute('aria-pressed','false');}
 function play(el){stop(el);if(reduced.matches)return;void el.offsetWidth;el.classList.add('motion-playing');if(el.matches('.vdes-scene'))el.setAttribute('aria-pressed','true');timers.set(el,setTimeout(()=>stop(el),3500));}
-const targets=[...document.querySelectorAll('.project-card,.vdes-scene,.card:has(.needle)')];
+const targets=[...document.querySelectorAll('.project-card,.vdes-scene')];
 const seen=new WeakSet();
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting){stop(entry.target);return;}if(touch.matches&&!seen.has(entry.target)&&!reduced.matches){seen.add(entry.target);play(entry.target);}}),{threshold:.3});
 targets.forEach(el=>observer.observe(el));
@@ -321,7 +353,7 @@ if(!sign)return;
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
 let timer,started=false,hovered=false;
 function stop(){clearTimeout(timer);sign.classList.remove('is-lighting');}
-function play(){stop();if(reduced.matches||document.hidden)return;void sign.offsetWidth;sign.classList.add('is-lighting');timer=setTimeout(stop,1150);}
+function play(){stop();if(reduced.matches||document.hidden)return;void sign.offsetWidth;sign.classList.add('is-lighting');timer=setTimeout(stop,1050);}
 sign.addEventListener('pointerenter',event=>{if(fine.matches&&event.pointerType!=='touch'){hovered=true;play();}});
 sign.addEventListener('pointerleave',()=>{hovered=false;});
 sign.addEventListener('click',play);
@@ -334,6 +366,42 @@ if(!started){started=true;if(!hovered)play();observer.disconnect();}
 }),{threshold:.5});
 observer.observe(sign);
 });
+})();
+</script><script>
+(()=>{
+const scene=document.querySelector('.doa-scene');
+if(!scene)return;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+const parts=Object.fromEntries([...scene.querySelectorAll('[data-doa]')].map(el=>[el.dataset.doa,el]));
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+let frame=0,seen=false;
+function draw(t){
+ const received=ease((t-.8)/.45),angle=ease((t-1.05)/.7),bearing=ease((t-1.3)/.85);
+ parts.trail.setAttribute('opacity',ease(t/.22)*(1-ease((t-1.4)/.55))*.85);
+ parts.trail.setAttribute('stroke-dashoffset',-t*85);
+ parts.angle.setAttribute('opacity',angle);
+ parts.arc.setAttribute('stroke-dashoffset',60*(1-angle));
+ parts.bearing.setAttribute('opacity',bearing*.9);
+ parts.glow.setAttribute('opacity',bearing*.12);
+ parts.arrow.setAttribute('opacity',bearing);
+ parts.led.setAttribute('fill',received>.5?'#ac477c':'#a28ca2');
+}
+function finish(){cancelAnimationFrame(frame);frame=0;draw(3);}
+function play(){
+ finish();if(reduced.matches||document.hidden)return;
+ const start=performance.now();draw(0);
+ function tick(now){const t=(now-start)/1000;draw(t);if(t<2.5)frame=requestAnimationFrame(tick);else frame=0;}
+ frame=requestAnimationFrame(tick);
+}
+scene.addEventListener('click',play);
+scene.addEventListener('pointerenter',e=>{if(fine.matches&&e.pointerType!=='touch')play();});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(!entry.isIntersecting){finish();return;}
+ if(!seen){seen=true;play();}
+}),{threshold:.4});
+observer.observe(scene);
+reduced.addEventListener('change',finish);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finish();});
 })();
 </script></body>
 </html>
