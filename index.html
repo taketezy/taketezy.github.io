@@ -104,9 +104,9 @@ header nav[hidden]{display:none}
 @media(max-width:760px){
  header{position:fixed;top:14px;right:16px;left:auto;width:auto;border:0;background:transparent;will-change:auto}
  header .bar{display:block;width:auto;padding:0;margin:0}
- .menu-toggle{display:flex;align-items:center;gap:12px;min-height:42px;padding:9px 15px;border:1px solid #dfdbe5;border-radius:22px;background:#f8f6faf2;color:#29334f;font:500 13px "DM Sans",sans-serif;box-shadow:0 3px 15px #29334f08;cursor:pointer}
+ .menu-toggle{display:flex;align-items:center;gap:12px;min-height:44px;padding:9px 16px;border:1px solid #ffffffb8;border-radius:22px;background:#ffffff66;color:#29334f;font:500 13px "DM Sans",sans-serif;box-shadow:inset 0 1px 0 #ffffffa6,0 4px 16px #3524400a;backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%);cursor:pointer;transition:background .18s,border-color .18s}
  .menu-toggle:focus-visible{outline:2px solid #a3527c;outline-offset:3px}
- header nav{position:absolute;top:52px;right:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;min-width:185px;padding:10px;background:#faf8fc;border:1px solid #e1dce6;border-radius:15px;box-shadow:0 12px 32px #29334f18}
+ header nav{position:absolute;top:52px;right:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;min-width:185px;padding:10px;background:#faf8fcd1;border:1px solid #ffffffb8;border-radius:15px;box-shadow:inset 0 1px 0 #ffffffa6,0 12px 32px #29334f12;backdrop-filter:blur(20px) saturate(125%);-webkit-backdrop-filter:blur(20px) saturate(125%)}
  header nav a{display:block;padding:11px 15px;border-radius:8px;font-size:14px}
  header nav a:hover,header nav a:focus-visible{background:#f1e4ed;color:#8e2453}
  header.nav-away{transform:none}
@@ -215,6 +215,16 @@ a:active{opacity:.72}
  #research .vdes-scene{height:auto}
  #research .vdes-scene svg{height:auto}
 }
+</style><style>
+@media(max-width:760px){
+ .menu-toggle[aria-expanded=true]{background:#ffffff94;border-color:#ffffffd9}
+ .menu-toggle:active{background:#ffffffa6}
+ @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .menu-toggle{background:#f8f3f9eb}header nav{background:#faf8fcf5}
+ }
+}
+@media(prefers-reduced-transparency:reduce){.menu-toggle,header nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#faf8fc}}
+@media(prefers-reduced-motion:reduce){.menu-toggle{transition:none}}
 </style></head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
