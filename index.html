@@ -230,7 +230,21 @@ a:active{opacity:.72}
  #honors .row h3{font-size:clamp(19px,5.2vw,21px);line-height:1.3;margin-bottom:.6rem}
  #honors .row>div>p{font-size:15px;line-height:1.65}
 }
-</style><style>#contact .contact-email{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-weight:500;line-height:1.6}</style></head>
+</style><style>
+#contact .contact h2{margin-bottom:1.25rem}
+.contact-links{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));gap:12px}
+.contact-link{display:flex;align-items:center;gap:11px;min-width:0;min-height:54px;padding:13px 16px;border:1px solid #d9ccdce6;border-radius:12px;background:#ffffffa6;color:#36405b;text-decoration:none;font-size:14px;font-weight:500;line-height:1.45;transition:background .2s,border-color .2s,box-shadow .2s}
+.contact-link span{min-width:0;overflow-wrap:anywhere}
+.contact-email{background:linear-gradient(115deg,#f3dce8cc,#e9e2f4cc)}
+.contact-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact-github{fill:currentColor;stroke:none}
+.contact-arrow{width:14px;height:14px;margin-left:auto;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.contact-link:hover,.contact-link:focus-visible{background:#f0dfef;border-color:#b77c9e;box-shadow:0 4px 14px #65375e10;color:#79355e}
+.contact-link:focus-visible{outline:2px solid #a3527c;outline-offset:3px}
+@media(max-width:760px){.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contact-email{grid-column:1/-1}.contact-link{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.contact-link{transition:none}}
+@media(forced-colors:active){.contact-link{background:Canvas;color:LinkText;border-color:ButtonText}}
+</style></head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
 <header><div class="wrap bar"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-nav">Menu <span aria-hidden="true">＋</span></button><nav id="portfolio-nav" aria-label="Portfolio sections"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#honors">Honors</a><a href="#contact">Contact</a></nav></div></header>
@@ -320,7 +334,11 @@ a:active{opacity:.72}
 <div class="row"><p class="meta">December 2025</p><div><h3>Student Paper Excellence Award</h3><p>2025 Winter Conference Student Paper Competition · The Korean Institute of Broadcast and Media Engineers</p></div></div>
 <div class="row"><p class="meta">December 2025</p><div><h3>Outstanding Project Award</h3><p>2025 Fall Capstone Design Competition · RISE Project Team, Korea Maritime &amp; Ocean University</p></div></div>
 </section>
-<section id="contact"><div class="contact"><h2><span class="title-ink">Contact</span></h2><p><a class="contact-email" href="mailto:jeew0n.lee.217@gmail.com">jeew0n.lee.217@gmail.com</a></p><div class="actions"><a class="button" href="https://github.com/taketezy">GitHub profile <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a><a class="author-link" href="https://www.dbpia.co.kr/author/authorDetail?ancId=248332530">DBpia <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a></div></div></section>
+<section id="contact"><div class="contact"><h2><span class="title-ink">Contact</span></h2><div class="contact-links">
+<a class="contact-link contact-email" href="mailto:jeew0n.lee.217@gmail.com"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>jeew0n.lee.217@gmail.com</span></a>
+<a class="contact-link" href="https://github.com/taketezy"><svg class="contact-icon contact-github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span><svg class="contact-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+<a class="contact-link" href="https://www.dbpia.co.kr/author/authorDetail?ancId=248332530"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg><span>DBpia</span><svg class="contact-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+</div></div></section>
 </main>
 <footer class="wrap"><a href="#top">Back to top ↑</a><details class="font-credits"><summary>Typefaces &amp; licenses</summary><p><a href="https://www.fontshare.com/fonts/satoshi">Satoshi via Fontshare</a> · <a href="https://www.fontshare.com/licenses/itf-ffl">ITF Free Font License</a></p><p><a href="https://www.fontshare.com/fonts/chillax">Chillax via Fontshare</a> · <a href="https://www.fontshare.com/licenses/itf-ffl">ITF Free Font License</a></p><p class="font-credit">Display type: <a href="https://www.fontshare.com/fonts/array">Array via Fontshare</a> · <a href="https://www.fontshare.com/licenses/itf-ffl">ITF Free Font License</a></p><p><a href="https://github.com/roadiz/roadiz/tree/develop/themes/DefaultTheme/static/fonts/roadiz-sans" target="_blank" rel="noopener">Roadiz Sans by Nonpareille · Source</a> · <a href="assets/fonts/Roadiz-NOTICE.txt" target="_blank" rel="noopener">Font exception &amp; notice</a> · <a href="assets/fonts/Roadiz-GPL-3.txt" target="_blank" rel="noopener">GPL v3</a></p><p>Text fonts · <a href="https://fonts.google.com/">Google Fonts</a><br>Bricolage Grotesque · DM Sans · IBM Plex Mono · Newsreader · Noto Serif KR</p></details></footer>
 <script>
