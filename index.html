@@ -231,19 +231,21 @@ a:active{opacity:.72}
  #honors .row>div>p{font-size:15px;line-height:1.65}
 }
 </style><style>
-#contact .contact h2{margin-bottom:1.25rem}
-.contact-links{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));gap:12px}
-.contact-link{display:flex;align-items:center;gap:11px;min-width:0;min-height:54px;padding:13px 16px;border:1px solid #d9ccdce6;border-radius:12px;background:#ffffffa6;color:#36405b;text-decoration:none;font-size:14px;font-weight:500;line-height:1.45;transition:background .2s,border-color .2s,box-shadow .2s}
+#contact .contact{border:0;border-radius:0;padding:0;background:none}
+#contact .contact h2{margin-bottom:1rem}
+.contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px}
+.contact-link{display:inline-flex;align-items:center;gap:9px;max-width:100%;min-width:0;min-height:44px;padding:6px 0;color:#47536e;text-decoration:none;font-size:14px;font-weight:500;line-height:1.5;transition:color .18s}
 .contact-link span{min-width:0;overflow-wrap:anywhere}
-.contact-email{background:linear-gradient(115deg,#f3dce8cc,#e9e2f4cc)}
-.contact-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact-email{color:#79355e;font-size:16px}
+.contact-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .contact-github{fill:currentColor;stroke:none}
-.contact-arrow{width:14px;height:14px;margin-left:auto;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
-.contact-link:hover,.contact-link:focus-visible{background:#f0dfef;border-color:#b77c9e;box-shadow:0 4px 14px #65375e10;color:#79355e}
-.contact-link:focus-visible{outline:2px solid #a3527c;outline-offset:3px}
-@media(max-width:760px){.contact-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contact-email{grid-column:1/-1}.contact-link{padding:12px 14px}}
+.contact-arrow{width:12px;height:12px;flex:0 0 12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.contact-link:hover,.contact-link:focus-visible{color:#9b285c}
+.contact-link:hover span,.contact-link:focus-visible span{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.contact-link:focus-visible{outline:2px solid #a3527c;outline-offset:5px;border-radius:3px}
+@media(max-width:760px){.contact-links{column-gap:26px}.contact-email{flex-basis:100%;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.contact-link{transition:none}}
-@media(forced-colors:active){.contact-link{background:Canvas;color:LinkText;border-color:ButtonText}}
+@media(forced-colors:active){.contact-link{color:LinkText}}
 </style></head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
