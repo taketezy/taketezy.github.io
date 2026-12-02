@@ -176,13 +176,22 @@ a:active{opacity:.72}
 .surface-card.motion-playing .surface-review{animation:surface-review 2.6s ease-in-out 1}}
 @media(max-width:700px){.project-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.surface-card .project-art *{animation:none!important}}
+</style><style>.name-sign{display:inline-grid;position:relative;max-width:100%;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-align:inherit;line-height:inherit;cursor:pointer;vertical-align:top;-webkit-tap-highlight-color:transparent}
+.name-sign>.title-ink{grid-area:1/1;pointer-events:none;white-space:nowrap}
+.name-light{opacity:0}
+.name-sign.is-lighting .name-base{opacity:.18}
+.name-sign.is-lighting .name-light{opacity:1;animation:name-light-on 1.05s cubic-bezier(.22,.65,.35,1) both;filter:drop-shadow(0 0 .025em #9b3b6838)}
+@keyframes name-light-on{from{clip-path:inset(-10% 100% -10% -2%)}to{clip-path:inset(-10% -2% -10% -2%)}}
+.name-sign:focus-visible{outline:2px solid #a43b68;outline-offset:6px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.name-sign.is-lighting .name-base{opacity:1}.name-sign.is-lighting .name-light{display:none;animation:none;filter:none}}
+@media(forced-colors:active){.name-sign .name-base{color:CanvasText;opacity:1}.name-sign .name-light{display:none}}
 </style></head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
 <header><div class="wrap bar"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-nav">Menu <span aria-hidden="true">＋</span></button><nav id="portfolio-nav" aria-label="Portfolio sections"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#honors">Honors</a><a href="#contact">Contact</a></nav></div></header>
 <main class="wrap">
 <div class="hero" id="about">
-<div><h1><span class="title-ink">Jeewon Lee</span></h1><ul class="facts"><li><span class="fact-icon" aria-hidden="true">🎓</span><span><strong>Education</strong><span class="fact-separator" aria-hidden="true"> · </span><span class="fact-value">Korea Maritime &amp; Ocean University</span></span></li><li><span class="fact-icon" aria-hidden="true">📚</span><span><strong>Major</strong><span class="fact-separator" aria-hidden="true"> · </span><span class="fact-value">Electronics &amp; Communications Engineering</span></span></li><li><span class="fact-icon" aria-hidden="true">📊</span><span><strong>GPA</strong> · 4.22 / 4.50</span></li><li><span class="fact-icon" aria-hidden="true">📡</span><span><strong>Focus</strong><span class="fact-separator" aria-hidden="true"> · </span><span class="fact-value">Wireless signal processing and maritime communications</span></span></li><li><span class="fact-icon" aria-hidden="true">🧩</span><span><strong>MBTI</strong> · INTJ</span></li></ul><div class="actions"><a href="https://github.com/taketezy">GitHub <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a><a class="author-link" href="https://www.dbpia.co.kr/author/authorDetail?ancId=248332530">DBpia <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a></div></div>
+<div><h1><button class="name-sign" type="button" aria-label="Jeewon Lee — replay light effect"><span class="title-ink name-base">Jeewon Lee</span><span class="title-ink name-light" aria-hidden="true">Jeewon Lee</span></button></h1><ul class="facts"><li><span class="fact-icon" aria-hidden="true">🎓</span><span><strong>Education</strong><span class="fact-separator" aria-hidden="true"> · </span><span class="fact-value">Korea Maritime &amp; Ocean University</span></span></li><li><span class="fact-icon" aria-hidden="true">📚</span><span><strong>Major</strong><span class="fact-separator" aria-hidden="true"> · </span><span class="fact-value">Electronics &amp; Communications Engineering</span></span></li><li><span class="fact-icon" aria-hidden="true">📊</span><span><strong>GPA</strong> · 4.22 / 4.50</span></li><li><span class="fact-icon" aria-hidden="true">📡</span><span><strong>Focus</strong><span class="fact-separator" aria-hidden="true"> · </span><span class="fact-value">Wireless signal processing and maritime communications</span></span></li><li><span class="fact-icon" aria-hidden="true">🧩</span><span><strong>MBTI</strong> · INTJ</span></li></ul><div class="actions"><a href="https://github.com/taketezy">GitHub <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a><a class="author-link" href="https://www.dbpia.co.kr/author/authorDetail?ancId=248332530">DBpia <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a></div></div>
 <figure class="signal electronics"><svg viewBox="0 0 480 312" role="img" aria-label="Circuit traces connect a microchip, a signal waveform, and a wireless antenna">
 <defs><pattern id="board-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#74638e" stroke-opacity=".13"/></pattern></defs>
 <rect width="480" height="312" fill="url(#board-grid)"/>
@@ -304,6 +313,27 @@ touch.addEventListener('change',syncHeroMotion);
 reduced.addEventListener('change',syncHeroMotion);
 document.addEventListener('visibilitychange',syncHeroMotion);
 window.addEventListener('pageshow',syncHeroMotion);
+})();
+</script><script>
+(()=>{
+const sign=document.querySelector('.name-sign');
+if(!sign)return;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+let timer,started=false,hovered=false;
+function stop(){clearTimeout(timer);sign.classList.remove('is-lighting');}
+function play(){stop();if(reduced.matches||document.hidden)return;void sign.offsetWidth;sign.classList.add('is-lighting');timer=setTimeout(stop,1150);}
+sign.addEventListener('pointerenter',event=>{if(fine.matches&&event.pointerType!=='touch'){hovered=true;play();}});
+sign.addEventListener('pointerleave',()=>{hovered=false;});
+sign.addEventListener('click',play);
+reduced.addEventListener('change',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+Promise.race([document.fonts.load('700 48px "Array"').catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1800))]).then(()=>{
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+if(!entry.isIntersecting){stop();return;}
+if(!started){started=true;if(!hovered)play();observer.disconnect();}
+}),{threshold:.5});
+observer.observe(sign);
+});
 })();
 </script></body>
 </html>
