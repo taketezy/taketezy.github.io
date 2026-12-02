@@ -145,8 +145,12 @@ a:active{opacity:.72}
 .button:active{background:linear-gradient(115deg,#e6a9c7,#c5b4e9)}
 }
 @media(prefers-reduced-motion:no-preference){
-.electronics.motion-playing .board-pulse{opacity:1;animation:board-travel 1.6s linear 2}
-.electronics.motion-playing .board-radio{animation:board-radio 1.6s ease-in-out 2}
+@media(hover:none),(pointer:coarse){
+.electronics .board-pulse{opacity:1;stroke-dasharray:14 230;animation:board-travel-mobile 2.8s linear infinite;animation-play-state:paused}
+.electronics .board-radio{animation:board-radio 2.8s ease-in-out infinite;animation-play-state:paused}
+.electronics.hero-motion-active .board-pulse,.electronics.hero-motion-active .board-radio{animation-play-state:running}
+}
+@keyframes board-travel-mobile{to{stroke-dashoffset:-230}}
 .card.motion-playing .needle{animation:mobile-needle 2s ease-in-out 1}
 .project-card.motion-playing .rfid-waves{animation:rfid-broadcast 1.35s ease-out 2}
 .project-card.motion-playing .route-travel{opacity:1;animation:route-travel 1.7s linear 2}
@@ -274,13 +278,32 @@ const touch=matchMedia('(hover:none), (pointer:coarse)'), reduced=matchMedia('(p
 const timers=new WeakMap();
 function stop(el){clearTimeout(timers.get(el));el.classList.remove('motion-playing');if(el.matches('.vdes-scene'))el.setAttribute('aria-pressed','false');}
 function play(el){stop(el);if(reduced.matches)return;void el.offsetWidth;el.classList.add('motion-playing');if(el.matches('.vdes-scene'))el.setAttribute('aria-pressed','true');timers.set(el,setTimeout(()=>stop(el),3500));}
-const targets=[...document.querySelectorAll('.electronics,.project-card,.vdes-scene,.card:has(.needle)')];
+const targets=[...document.querySelectorAll('.project-card,.vdes-scene,.card:has(.needle)')];
 const seen=new WeakSet();
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting){stop(entry.target);return;}if(touch.matches&&!seen.has(entry.target)&&!reduced.matches){seen.add(entry.target);play(entry.target);}}),{threshold:.3});
 targets.forEach(el=>observer.observe(el));
 document.querySelectorAll('.vdes-scene').forEach(el=>el.addEventListener('click',()=>play(el)));
 reduced.addEventListener('change',()=>targets.forEach(stop));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)targets.forEach(stop);});
+})();
+</script><script>
+(()=>{
+const hero=document.querySelector('.electronics');
+if(!hero)return;
+const touch=matchMedia('(hover:none), (pointer:coarse)');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let visible=false;
+function syncHeroMotion(){
+ hero.classList.toggle('hero-motion-active',visible&&touch.matches&&!reduced.matches&&!document.hidden);
+}
+const observer=new IntersectionObserver(entries=>{
+ for(const entry of entries){visible=entry.isIntersecting;syncHeroMotion();}
+},{threshold:0});
+observer.observe(hero);
+touch.addEventListener('change',syncHeroMotion);
+reduced.addEventListener('change',syncHeroMotion);
+document.addEventListener('visibilitychange',syncHeroMotion);
+window.addEventListener('pageshow',syncHeroMotion);
 })();
 </script></body>
 </html>
